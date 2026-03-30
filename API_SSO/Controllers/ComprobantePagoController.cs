@@ -59,7 +59,8 @@ namespace API_SSO.Controllers
         public async Task<ActionResult<RespuestaDTO>> AutorizarComprobante(int idComprobante, CancellationToken ct)
         {
             var authen = HttpContext.User;
-            var resultado = await _proceso.AutorizarComprobantePago(idComprobante, authen.Claims.ToList(), ct);
+            var resultado = await _proceso.AutorizarComprobantePago
+                (idComprobante, authen.Claims.ToList(), ct);
             return resultado;
         }
     }
