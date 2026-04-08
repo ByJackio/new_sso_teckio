@@ -38,6 +38,8 @@ namespace API_SSO.Context
         public virtual DbSet<Rol> Rols { get; set; }
 
         public virtual DbSet<UsuarioXempresa> UsuarioXempresas { get; set; }
+        public virtual DbSet<Glosario> Glosarios { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -224,6 +226,15 @@ namespace API_SSO.Context
                     .HasForeignKey(d => d.IdEmpresa)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_UsuarioXEmpresa_Empresa");
+            });
+            modelBuilder.Entity<Glosario>(entity =>
+            {
+                entity.HasKey(e => e.Id).HasName("PK__Glosario__3214EC07E738E345");
+
+                entity.ToTable("Glosario");
+
+                entity.Property(e => e.Definicion).HasMaxLength(2500);
+                entity.Property(e => e.Termino).HasMaxLength(50);
             });
 
             OnModelCreatingPartial(modelBuilder);

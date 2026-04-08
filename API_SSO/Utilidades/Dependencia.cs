@@ -37,6 +37,7 @@ namespace API_SSO.Utilidades
             services.AddScoped(typeof(ICatalogoSeccionService<>), typeof(CatalogoSeccionService<>));
             services.AddScoped(typeof(ICatalogoClaimService<>), typeof(CatalogoClaimService<>));
             services.AddScoped(typeof(ICatalogoMenuService<>), typeof(CatalogoMenuService<>));
+            services.AddScoped(typeof(IGlosarioService<>), typeof(GlosarioService<>));
 
             // Storage (S3)
             services.AddScoped<IStorageService, S3StorageService>();

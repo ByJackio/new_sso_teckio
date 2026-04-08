@@ -33,7 +33,7 @@ namespace API_SSO.Utilidades
 
             CreateMap<Empresa, EmpresaDTO>();
             CreateMap<EmpresaDTO, Empresa>()
-                .ForMember(destino => destino.EmpresaXclientes, opt => opt.Ignore())
+                .ForMember(destino => destino.EmpresaXclientes, opt => opt.Ignore())  
                 .ForMember(destino => destino.Logs, opt => opt.Ignore())
                 .ForMember(destino => destino.ProyectoActuals, opt => opt.Ignore())
                 .ForMember(destino => destino.UsuarioXempresas, opt => opt.Ignore());
@@ -86,6 +86,13 @@ namespace API_SSO.Utilidades
 
             CreateMap<CatalogoMenu, CatalogoMenuDTO>();
             CreateMap<CatalogoMenuDTO, CatalogoMenu>();
+
+            #endregion
+
+            #region Glosario
+
+            CreateMap<Glosario, GlosarioDTO>();
+            CreateMap<GlosarioDTO, Glosario>();
 
             #endregion
 

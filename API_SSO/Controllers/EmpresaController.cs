@@ -18,7 +18,7 @@ namespace API_SSO.Controllers
 
         [HttpPost("crearEmpresa")]
         [Authorize]
-        public async Task<ActionResult<RespuestaDTO>> CrearEmpresa([FromBody] EmpresaCreacionDTO empresaDTO, CancellationToken ct)
+        public async Task<ActionResult<EmpresaDTO>> CrearEmpresa([FromBody] EmpresaCreacionDTO empresaDTO, CancellationToken ct)
         {
             var authen = HttpContext.User;
             var respuesta = await _empresaProceso.CrearEmpresa(empresaDTO, authen.Claims.ToList(), ct);
@@ -39,6 +39,13 @@ namespace API_SSO.Controllers
             var authen = HttpContext.User;
             var resultado = await _empresaProceso.EditarEmpresa(empresa, authen.Claims.ToList());
             return resultado;
+        }
+
+        [HttpGet("{idEmpresa:int}")]
+        public async Task<ActionResult<EmpresaDTO>> ObtenerEmpresa(int idEmpresa)
+        {
+            var respuesta = await _empresaProceso.ObtenerXId(idEmpresa);
+            return respuesta;
         }
     }
 }

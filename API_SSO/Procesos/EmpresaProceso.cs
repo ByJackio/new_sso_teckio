@@ -25,16 +25,17 @@ namespace API_SSO.Procesos
             _logProceso = logProceso;
         }
 
-        public async Task<RespuestaDTO> CrearEmpresa(EmpresaCreacionDTO empresa, List<Claim> claims, CancellationToken ct)
+        public async Task<EmpresaDTO> CrearEmpresa(EmpresaCreacionDTO empresa, List<Claim> claims, CancellationToken ct)
         {
             RespuestaDTO respuesta = new RespuestaDTO();
             var IdUs = claims.Find(c=>c.Type == "guid")?.Value;
             var emailUs = claims.Find(c => c.Type == ClaimTypes.Email)?.Value;
             if (IdUs == null)
             {
-                respuesta.Estatus = false;
-                respuesta.Descripcion = "La información del usuario es inconsistente.";
-                return respuesta;
+                //respuesta.Estatus = false;
+                //respuesta.Descripcion = "La información del usuario es inconsistente.";
+                //return respuesta;
+                return new EmpresaDTO();
             }
             //Crea el modelo de la empresa, inicialmente con su propio día de pago
             EmpresaDTO modelo = new EmpresaDTO
@@ -46,6 +47,8 @@ namespace API_SSO.Procesos
                 CodigoPostal = empresa.CodigoPostal,
                 Sociedad = empresa.Sociedad,
                 DiaPago = DateTime.Now.Day,
+                Ciudad = empresa.Ciudad,
+                Domicilio = empresa.Domicilio,
                 Eliminado = false
             };
             //Obtiene al cliente, sus relaciones y la última empresa registrada
@@ -94,6 +97,7 @@ namespace API_SSO.Procesos
                 var empresaCreada = await _EmpresaService.CrearYObtener(modelo);
                 if (empresaCreada != null)
                 {
+                    empresa.Id = empresaCreada.Id;
                     if (empresa.IdCliente > 0)
                     {
                         EmpresaXclienteDTO relacion = new EmpresaXclienteDTO
@@ -123,15 +127,17 @@ namespace API_SSO.Procesos
             {
                 await _logProceso.CrearLog(IdUs, "Proceso", "CrearEmpresa", $"Ocurrió un error al intentar crear la empresa: {ex.Message}");
                 await transaction.RollbackAsync(ct);
-                respuesta.Estatus = false;
-                respuesta.Descripcion = ex.Message;
-                return respuesta;
+                //respuesta.Estatus = false;
+                //respuesta.Descripcion = ex.Message;
+                //return respuesta;
+                return new EmpresaDTO();
             }
             await transaction.CommitAsync(ct);
             await _logProceso.CrearLog(IdUs, "Proceso", "CrearEmpresa", $"Empresa creada exitosamente con el id {empresa.Id}");
-            respuesta.Estatus = true;
-            respuesta.Descripcion = "Empresa creada correctamente.";
-            return respuesta;
+            //respuesta.Estatus = true;
+            //respuesta.Descripcion = "Empresa creada correctamente.";
+            //return respuesta;
+            return empresa;
         }
 
         public async Task<RespuestaDTO> EditarEmpresa(EmpresaDTO empresaDTO, List<System.Security.Claims.Claim> claims)
@@ -176,6 +182,12 @@ namespace API_SSO.Procesos
             }
             await _logProceso.CrearLog(idUs, "Proceso", "ObtenerEmpresasXCliente", $"Se obtuvieron {lista.Count} empresas para el cliente {idCliente}");
             return lista;
+        }
+
+        public async Task<EmpresaDTO> ObtenerXId(int idEmpresa)
+        {
+            var empresa = await _EmpresaService.ObtenerXId(idEmpresa);
+            return empresa;
         }
     }
 }
